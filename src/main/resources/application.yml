@@ -1,0 +1,42 @@
+## 서버 관련 설정
+server:
+  port: 8080 # 서버 포트 번호 (기본값 8080)
+
+## 스프링 부트 설정
+spring:
+  application:
+    name: sbb-test # 스프링부트 앱 이름 설정
+
+  # 실행 시 기본 프로파일 지정
+  profiles:
+    active: dev # application-dev.yml 로딩
+
+  # 콘솔에 ANSI 컬러 적용
+  output:
+    ansi:
+      enabled: always
+
+  # H2 설정
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # JPA 설정
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update # 테이블이 없으면 생성하고, 엔티티 변경사항이 있으면 테이블 구조를 수정
+
+    properties:
+      hibernate:
+        format_sql: true        # SQL 쿼리를 보기 좋게 줄바꿈 및 들여쓰기 적용.
+        highlight_sql: true     # 콘솔에서 SQL 키워드에 색상 하이라이트 적용.
+        # use_sql_comments: true  # Hibernate가 생성하는 SQL에 주석 추가(디버깅/분석에 유용).
+
+## 로깅(Logging) 설정
+logging:
+  level:
+    org.hibernate.orm.jdbc.bind: TRACE # SQL 실행할 때 파라미터 값 확인용 로그
+    org.hibernate.orm.jdbc.extract: TRACE # SQL 실행 후 조회 결과 확인용 로그
+    org.springframework.transaction.interceptor: TRACE
